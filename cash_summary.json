@@ -1,22 +1,22 @@
 {
-  "report_date": "2026-11-24",
+  "report_date": "2026-11-28",
   "anio": 2026,
-  "transacciones_anio": 51714,
+  "transacciones_anio": 52428,
   "sedes": 4,
   "modulos": 10,
   "mes_actual": {
     "ym": "2026-11",
     "mes_abr": "Nov",
-    "GT_usd": 1889941,
-    "GT_txn": 1921,
-    "SV_usd": 1421823,
-    "SV_txn": 1947,
-    "total_usd": 3311764
+    "GT_usd": 2244255,
+    "GT_txn": 2250,
+    "SV_usd": 1698563,
+    "SV_txn": 2332,
+    "total_usd": 3942818
   },
   "ytd": {
-    "GT_usd": 23550285,
-    "SV_usd": 21219913,
-    "total_usd": 44770198
+    "GT_usd": 23904598,
+    "SV_usd": 21496654,
+    "total_usd": 45401252
   },
   "serie_mensual": [
     {
@@ -92,9 +92,9 @@
     {
       "ym": "2026-11",
       "mes": "Nov",
-      "GT_usd": 1889941,
-      "SV_usd": 1421823,
-      "total_usd": 3311764
+      "GT_usd": 2244255,
+      "SV_usd": 1698563,
+      "total_usd": 3942818
     }
   ]
 }
