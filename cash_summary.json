@@ -14,9 +14,9 @@
     "total_usd": 79437
   },
   "ytd": {
-    "GT_usd": 24010293,
+    "GT_usd": 24009765,
     "SV_usd": 21644830,
-    "total_usd": 45655123
+    "total_usd": 45654595
   },
   "serie_mensual": [
     {
@@ -92,9 +92,9 @@
     {
       "ym": "2026-11",
       "mes": "Nov",
-      "GT_usd": 2349950,
+      "GT_usd": 2349421,
       "SV_usd": 1767303,
-      "total_usd": 4117253
+      "total_usd": 4116724
     },
     {
       "ym": "2026-12",
