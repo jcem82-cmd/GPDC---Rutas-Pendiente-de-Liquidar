@@ -10,15 +10,20 @@ permissions:
   pages: write
   id-token: write
 
+# Serializa los despliegues en vez de cancelar el que esta en curso (practica
+# recomendada por GitHub para Pages). Las publicaciones self-publish hacen dos
+# commits seguidos (datos + resumen); con cancel-in-progress: true la primera
+# corrida se cancelaba a mitad de camino y la segunda fallaba a veces con
+# "Found 0 artifact(s)". Cambio del 09/12/2026 (ver CHANGELOG del Project).
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,4 +36,15 @@ jobs:
           path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # Fallo transitorio de la API de GitHub ("Found 0 artifact(s)" justo despues
+      # de subir el artefacto): se espera y se reintenta una vez. Si el reintento
+      # tambien falla, la corrida falla como hasta ahora.
+      - name: Esperar antes de reintentar
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - name: Deploy to GitHub Pages (reintento)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
