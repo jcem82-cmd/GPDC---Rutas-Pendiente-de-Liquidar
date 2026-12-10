@@ -598,8 +598,8 @@ function renderCharts(page){
       data:{
         labels:['🇬🇹 Guatemala','🇸🇻 El Salvador','🇵🇪 Perú'],
         datasets:[
-          { label:'Pendientes', data:[136,6,4], backgroundColor:[C.gt1,C.sv1,C.pe1], borderRadius:4 },
-          { label:'Vencidas',   data:[77,6,4],  backgroundColor:[C.gt2,C.sv2,C.pe2], borderRadius:4 }
+          { label:'Pendientes', data:[D.rutas.GT.pendientes,D.rutas.SV.pendientes,D.rutas.PE.pendientes], backgroundColor:[C.gt1,C.sv1,C.pe1], borderRadius:4 },
+          { label:'Vencidas',   data:[D.rutas.GT.vencidas,D.rutas.SV.vencidas,D.rutas.PE.vencidas],  backgroundColor:[C.gt2,C.sv2,C.pe2], borderRadius:4 }
         ]
       },
       options:Object.assign({},BASE_OPTS,{
