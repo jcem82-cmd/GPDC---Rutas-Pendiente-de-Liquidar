@@ -205,7 +205,7 @@ body.on-cnp .wrap > .filters, body.on-cnp .wrap > .rule-banner{display:none;}
 
 /* ── IMPRESIÓN / EXPORTAR PDF (solo admin y supervisor) ── */
 @media print{
-  @page{size:A4 landscape;margin:10mm;}
+  @page{size:A4 landscape;margin:0;} /* margen 0: el navegador no imprime fecha, título ni URL; el margen visual lo dan .cnp-sheet y #page-cnp */
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   body{background:#fff!important;}
   .hdr,.nav-wrap,.filters,.rule-banner,.footer,.btn,.pagination,.table-toolbar{display:none!important;}
@@ -213,7 +213,7 @@ body.on-cnp .wrap > .filters, body.on-cnp .wrap > .rule-banner{display:none;}
   .card,.kpi-card,.cnp-hall li{box-shadow:none!important;break-inside:avoid;page-break-inside:avoid;}
   .table-scroll{max-height:none!important;overflow:visible!important;}
   .section-title{break-after:avoid;}
-  #page-cnp.cnp-printing{width:1375px;zoom:.76;}
+  #page-cnp.cnp-printing{width:1375px;zoom:.76;margin-left:50px;}
   /* En impresión el ancho (~1047px) cae bajo el breakpoint responsive: se fuerzan las rejillas de escritorio */
   #page-cnp .kpi-grid.cnp-kpis{grid-template-columns:repeat(3,1fr)!important;gap:10px;}
   #page-cnp .charts-grid{grid-template-columns:1.4fr 1fr!important;gap:10px;}
@@ -227,7 +227,7 @@ body.on-cnp .wrap > .filters, body.on-cnp .wrap > .rule-banner{display:none;}
   #page-cnp #tblCnpTrans tbody tr:nth-child(n+5){display:none;}
   #page-cnp .cnp-hall{gap:5px;}
   #page-cnp .section-title{margin:14px 0 8px;}
-  #page-cnp .cnp-sheet{break-after:page;page-break-after:always;}
+  #page-cnp .cnp-sheet{break-after:page;page-break-after:always;padding-top:48px;}
   #page-cnp .cnp-sheet:last-child{break-after:auto;page-break-after:auto;}
   #page-cnp .cnp-np{display:none!important;}
   #page-cnp .cnp-first{margin-top:0;}

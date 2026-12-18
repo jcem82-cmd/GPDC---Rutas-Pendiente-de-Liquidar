@@ -1,3 +1,6 @@
+## 2026-12-18 — Cartas de Salida · PDF Cliente No Pagó sin encabezado/pie del navegador
+- Mejora funcional (solo impresión, `cartas_salida.html`): `@page{margin:0}` para que el navegador no imprima fecha, título del archivo ni URL; el margen lo dan `#page-cnp` (margen izquierdo) y `.cnp-sheet` (margen superior). Numeración y fecha quedan en el encabezado propio («Hoja n de 3», «Generado el…»). PDF validado en 3 hojas (Perú, Todos, Guatemala).
+
 ## [18/12/2026] — Cartas de Salida · Módulo «Cliente No Pagó» (análisis para FDV Perú, filtros propios, monto estimado, PDF de 3 hojas) — solicitado por Charly
 
 **Clasificación:** Nueva funcionalidad (+ control de acceso por rol). **Archivo:** únicamente `cartas_salida.html`.
