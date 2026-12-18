@@ -1,3 +1,21 @@
+## [18/12/2026] — Cartas de Salida · Módulo «Cliente No Pagó» (análisis para FDV Perú, filtros propios, monto estimado, PDF de 3 hojas) — solicitado por Charly
+
+**Clasificación:** Nueva funcionalidad (+ control de acceso por rol). **Archivo:** únicamente `cartas_salida.html`.
+
+**Qué se agrega:** pestaña «💳 Cliente No Pagó» con KPIs (cartas del mes, mes anterior completo, variación vs. mismo período, YTD, **monto expuesto estimado**, **clientes reincidentes**), hallazgos automáticos, gráficos (YTD por mes y acumulado, acumulado diario mes vs. mes anterior, 12 meses con media móvil), tablas por país, transporte, **clientes reincidentes** y rutas reincidentes, y detalle del mes. **Filtros propios:** País (Perú por defecto; fijo si el usuario tiene país), Período (mes en curso o mes cerrado) y Transporte; la barra global y el banner de metodología se ocultan en esta pestaña.
+
+**Monto estimado (solo Perú):** cliente, factura y monto se extraen del texto de la carta; se **deduplica por factura** (2.ª/3.ª carta repite la misma factura). YTD S/ 396,108 en 124 facturas únicas, cobertura 72% de las cartas de Perú (es un piso, no el total). Guatemala/ESV: sin monto (texto no estructurado). Cruzado contra un cálculo independiente en Python (0 diferencias).
+
+**Exportar PDF (impresión nativa, sin librerías nuevas):** A4 horizontal, 3 hojas, encabezado repetido en cada hoja (logo, filtros, corte, usuario) y «Hoja n de 3». Tablas resumidas en el PDF con aviso «En el PDF: N principales de X».
+
+**Control de acceso:** exportar (PDF y CSV de todo el dashboard) solo `admin` y `supervisor`; pestaña y funciones de Configuración (cargar/publicar) exclusivas de `admin`, ocultas al resto. Mismo modelo de la plataforma (control en interfaz; sitio estático, REGLA 11).
+
+**Validado:** `node --check` en los 5 scripts; 0 `console.log`; pruebas en navegador por rol (admin/supervisor/consulta/consulta GT) sin errores JS; PDF de 3 hojas con Perú, Todos, Guatemala y mes anterior.
+
+**Recomendaciones (no implementadas):** agregar columnas Cliente/Factura/Monto/Vendedor al Excel de origen para que el monto deje de ser estimado y cubra GT/ESV; evaluar retirar la sección antigua «Motivo: Cliente No Pagó» de Análisis (parcialmente duplicada); comparativo año contra año.
+
+---
+
 ## [24/11/2026] — Nuevo dashboard: Vacaciones del Equipo (multipaís, trimestre automático, historial y edición desde pantalla) — solicitado por Charly
 
 **Clasificación:** Nueva funcionalidad. **Archivos:** `vacaciones.html` (nuevo), `docs/sql/2026-11-24_vacaciones_multipais.sql` (nuevo), `analytics.html` (una entrada aditiva), `supabase/functions/admin-users/core.ts` e `index.bundle.ts` (ID `vacaciones` en `DASHBOARDS`).

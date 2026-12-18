@@ -2,7 +2,17 @@
 ## PDC Analytics Center · Plan de Evolución
 
 **Estado actual: v2.17 ESTABLE (Rutas) / v2.18 ESTABLE (Cash Today)** · Próxima versión objetivo: definir
-**Última actualización:** 23/11/2026 (FASE 23 completada; antes 16/11/2026: FASE 22 completada; FASE 19 en curso; FASE 20 etapa 1 lista para desplegar)
+**Última actualización:** 18/12/2026 (FASE 24 completada; antes 23/11/2026: FASE 23 completada; antes 16/11/2026: FASE 22 completada; FASE 19 en curso; FASE 20 etapa 1 lista para desplegar)
+
+---
+
+## ✅ FASE 24 — Cartas de Salida: módulo «Cliente No Pagó» (COMPLETADA · 18/12/2026)
+
+- [x] Análisis de tendencia (año y mes en curso) de cartas por «Cliente No Pagó» para presentar a la FDV de Perú: KPIs, hallazgos, gráficos, ranking de clientes y rutas reincidentes
+- [x] Filtros propios País / Período / Transporte; monto expuesto estimado deduplicado por factura (solo Perú, cobertura 72%)
+- [x] Exportar PDF nativo (A4 horizontal, 3 hojas, encabezado repetido) solo admin y supervisor; Configuración exclusiva de admin
+- [ ] Pendiente (recomendado): columnas Cliente/Factura/Monto/Vendedor en el Excel de origen para monto real y cobertura GT/ESV
+- [ ] Pendiente (opcional): retirar sección antigua «Motivo: Cliente No Pagó» de Análisis; comparativo año contra año
 
 ---
 

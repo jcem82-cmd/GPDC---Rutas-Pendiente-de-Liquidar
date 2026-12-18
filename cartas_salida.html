@@ -179,6 +179,73 @@ table.data-table tbody td.motivo-cell{white-space:normal;max-width:260px;min-wid
   .charts-grid-3{grid-template-columns:1fr;}
   .risk-grid{grid-template-columns:1fr;}
 }
+
+/* ── CONTROL DE ACCESO POR ROL (REGLA 11) — oculto por defecto, un script lo habilita ── */
+.role-gated:not(.role-ok){display:none!important;}
+
+/* ── MÓDULO ANÁLISIS «CLIENTE NO PAGÓ» (18/12/2026) ── */
+.cnp-kpis{grid-template-columns:repeat(3,1fr);}
+.cnp-sub{font-size:13px;font-weight:600;color:var(--gray-600);margin:-4px 0 12px;}
+.cnp-filters{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin:0 0 14px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;}
+body.on-cnp .wrap > .filters, body.on-cnp .wrap > .rule-banner{display:none;}
+.cnp-hall{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.cnp-hall li{font-size:12.5px;line-height:1.45;padding:9px 12px;border-radius:8px;border-left:4px solid var(--blue);background:var(--blue-light);color:var(--gray-800);}
+.cnp-hall li.risk{border-left-color:var(--red);background:var(--red-light);}
+.cnp-hall li.warn{border-left-color:var(--amber);background:var(--amber-light);}
+.cnp-hall li.ok{border-left-color:var(--green);background:var(--green-light);}
+.cnp-print-head{display:none;}
+.cnp-wide{margin-top:14px;}
+.cnp-printnote{display:none;}
+.cnp-cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start;}
+.cnp-detalle{max-width:420px;white-space:normal;font-size:11.5px;color:var(--gray-800);}
+@media (max-width:900px){
+  .cnp-kpis{grid-template-columns:repeat(2,1fr);}
+  .cnp-cols2{grid-template-columns:1fr;}
+}
+
+/* ── IMPRESIÓN / EXPORTAR PDF (solo admin y supervisor) ── */
+@media print{
+  @page{size:A4 landscape;margin:10mm;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff!important;}
+  .hdr,.nav-wrap,.filters,.rule-banner,.footer,.btn,.pagination,.table-toolbar{display:none!important;}
+  .wrap{max-width:none!important;padding:0!important;margin:0!important;}
+  .card,.kpi-card,.cnp-hall li{box-shadow:none!important;break-inside:avoid;page-break-inside:avoid;}
+  .table-scroll{max-height:none!important;overflow:visible!important;}
+  .section-title{break-after:avoid;}
+  #page-cnp.cnp-printing{width:1375px;zoom:.76;}
+  /* En impresión el ancho (~1047px) cae bajo el breakpoint responsive: se fuerzan las rejillas de escritorio */
+  #page-cnp .kpi-grid.cnp-kpis{grid-template-columns:repeat(3,1fr)!important;gap:10px;}
+  #page-cnp .charts-grid{grid-template-columns:1.4fr 1fr!important;gap:10px;}
+  #page-cnp .cnp-cols2{grid-template-columns:1fr 1fr!important;gap:10px;}
+  #page-cnp .kpi-card{padding:8px 14px;}
+  #page-cnp .kpi-value{font-size:22px;}
+  #page-cnp .chart-box{height:165px!important;}
+  #page-cnp .charts-grid .chart-box{height:270px!important;}
+  #page-cnp .cnp-roll .chart-box{height:140px!important;}
+  #page-cnp .cnp-hall li{padding:4px 10px;font-size:11.5px;line-height:1.35;}
+  #page-cnp #tblCnpTrans tbody tr:nth-child(n+5){display:none;}
+  #page-cnp .cnp-hall{gap:5px;}
+  #page-cnp .section-title{margin:14px 0 8px;}
+  #page-cnp .cnp-sheet{break-after:page;page-break-after:always;}
+  #page-cnp .cnp-sheet:last-child{break-after:auto;page-break-after:auto;}
+  #page-cnp .cnp-np{display:none!important;}
+  #page-cnp .cnp-first{margin-top:0;}
+  #page-cnp .cnp-print-head .pg{margin-left:auto;font-size:11px;font-weight:700;color:var(--gray-600);white-space:nowrap;}
+  #page-cnp .cnp-hall{grid-template-columns:1fr 1fr;gap:5px 8px;}
+  #page-cnp .cnp-printnote{display:inline;}
+  /* El PDF resume: 8 clientes, 6 rutas y 5 cartas del mes; el detalle completo queda en el dashboard */
+  #page-cnp #tblCnpRutas tbody tr:nth-child(n+7){display:none;}
+  #page-cnp #tblCnpMes tbody tr:nth-child(n+8){display:none;}
+  #page-cnp #tblCnpCli tbody tr:nth-child(n+7){display:none;}
+  #page-cnp .cnp-filters,#page-cnp .cnp-sub{display:none!important;}
+  #page-cnp .cnp-print-head{display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--navy);padding:0 0 10px;margin:0 0 14px;}
+  #page-cnp .cnp-print-head img{height:46px;width:auto;}
+  #page-cnp .cnp-print-head .t{font-size:16px;font-weight:800;color:var(--navy);}
+  #page-cnp .cnp-print-head .m{font-size:11px;color:var(--gray-600);margin-top:3px;}
+  body.r-noexport .hdr,body.r-noexport .nav-wrap,body.r-noexport .wrap,body.r-noexport .footer{display:none!important;}
+  body.r-noexport::before{content:"La impresión y exportación está habilitada solo para Administrador y Supervisor.";display:block;padding:24px;font:600 14px/1.4 sans-serif;color:#0f2340;}
+}
 </style>
 </head>
 <body>
@@ -201,6 +268,8 @@ table.data-table tbody td.motivo-cell{white-space:normal;max-width:260px;min-wid
     window.location.replace('analytics.html');return;
   }
   window._PDC_SESSION_PAIS = u.pais || '';
+  /* Rol real (admin|supervisor|consulta). Falla cerrado: si no se puede determinar, queda vacio = sin privilegios. */
+  window._PDC_ROL = String((s && s.rol) || (u.role==='admin' ? 'admin' : '') || '').toLowerCase();
 })();
 </script>
 
@@ -225,8 +294,9 @@ table.data-table tbody td.motivo-cell{white-space:normal;max-width:260px;min-wid
   <div class="nav-inner">
     <button class="ntab on" onclick="goPage('resumen',this)">📊 Resumen</button>
     <button class="ntab" onclick="goPage('analisis',this)">📈 Análisis</button>
+    <button class="ntab" onclick="goPage('cnp',this)">💳 Cliente No Pagó</button>
     <button class="ntab" onclick="goPage('detalle',this)">🔍 Detalle</button>
-    <button class="ntab" onclick="goPage('config',this)">⚙️ Config</button>
+    <button class="ntab role-gated" data-role="admin" onclick="goPage('config',this)">⚙️ Config</button>
   </div>
 </nav>
 
@@ -426,13 +496,127 @@ table.data-table tbody td.motivo-cell{white-space:normal;max-width:260px;min-wid
   </div>
   <!-- /page-analisis -->
 
+  <!-- ══ PÁGINA: ANÁLISIS «CLIENTE NO PAGÓ» (18/12/2026) ══ -->
+  <div class="page" id="page-cnp">
+    <div class="cnp-sheet">
+    <div class="cnp-print-head">
+      <img class="cnp-ph-logo" alt="PDC">
+      <div>
+        <div class="t">ANÁLISIS · CARTAS DE SALIDA POR «CLIENTE NO PAGÓ»</div>
+        <div class="m cnp-ph-meta"></div>
+      </div>
+      <div class="pg">Hoja 1 de 3</div>
+    </div>
+
+    <div class="section-title cnp-np"><span>Análisis · Cartas otorgadas por «Cliente No Pagó»</span><span class="line"></span>
+      <button class="btn btn-primary role-gated" data-role="export" id="btnCnpPdf" title="Abre el diálogo de impresión: elija «Guardar como PDF»">📄 Exportar PDF</button>
+    </div>
+    <div class="cnp-sub" id="cnp-sub">&nbsp;</div>
+
+    <div class="cnp-filters">
+      <div class="f-group"><label>País</label><select id="cnp-f-pais"></select></div>
+      <div class="f-group"><label>Período</label><select id="cnp-f-per"></select></div>
+      <div class="f-group"><label>Transporte</label><select id="cnp-f-tr"></select></div>
+      <button class="btn btn-ghost" id="cnp-f-reset">Restablecer</button>
+    </div>
+
+    <div class="kpi-grid cnp-kpis">
+      <div class="kpi-card risk"><div class="kpi-label">Cartas del mes analizado</div><div class="kpi-value risk" id="cnp-k1">0</div><div class="kpi-sub" id="cnp-k1s">&nbsp;</div></div>
+      <div class="kpi-card"><div class="kpi-label">Mes anterior (completo)</div><div class="kpi-value" id="cnp-k2">0</div><div class="kpi-sub" id="cnp-k2s">&nbsp;</div></div>
+      <div class="kpi-card warn"><div class="kpi-label">Variación vs. mismo período mes anterior</div><div class="kpi-value warn" id="cnp-k3">—</div><div class="kpi-sub" id="cnp-k3s">&nbsp;</div></div>
+      <div class="kpi-card risk"><div class="kpi-label">Acumulado del año (YTD)</div><div class="kpi-value risk" id="cnp-k4">0</div><div class="kpi-sub" id="cnp-k4s">&nbsp;</div></div>
+      <div class="kpi-card risk"><div class="kpi-label">Monto expuesto estimado (YTD)</div><div class="kpi-value risk" id="cnp-k5">—</div><div class="kpi-sub" id="cnp-k5s">&nbsp;</div></div>
+      <div class="kpi-card warn"><div class="kpi-label">Clientes reincidentes (YTD)</div><div class="kpi-value warn" id="cnp-k6">—</div><div class="kpi-sub" id="cnp-k6s">&nbsp;</div></div>
+    </div>
+
+    <div class="section-title"><span>Hallazgos automáticos</span><span class="line"></span></div>
+    <div class="card"><ul class="cnp-hall" id="cnp-hallazgos"></ul></div>
+
+    <div class="section-title cnp-np"><span>Tendencia de crecimiento</span><span class="line"></span></div>
+    <div class="charts-grid">
+      <div class="card">
+        <h3>Año en curso por mes y acumulado (YTD)</h3>
+        <div class="card-sub">Cartas por mes apiladas por país (barras) y acumulado del año (línea, eje derecho)</div>
+        <div class="chart-box tall"><canvas id="chartCnpYTD"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Mes analizado vs. mes anterior — acumulado diario</h3>
+        <div class="card-sub">Avance día a día: permite ver si el mes va por encima o por debajo del anterior</div>
+        <div class="chart-box tall"><canvas id="chartCnpDia"></canvas></div>
+      </div>
+    </div>
+    </div>
+    <div class="cnp-sheet">
+    <div class="cnp-print-head">
+      <img class="cnp-ph-logo" alt="PDC">
+      <div>
+        <div class="t">ANÁLISIS · CARTAS DE SALIDA POR «CLIENTE NO PAGÓ»</div>
+        <div class="m cnp-ph-meta"></div>
+      </div>
+      <div class="pg">Hoja 2 de 3</div>
+    </div>
+    <div class="card cnp-wide cnp-first cnp-roll">
+      <h3>Últimos 12 meses y media móvil de 3 meses</h3>
+      <div class="card-sub">Si el último mes (*) está en curso es parcial y se muestra en ámbar; la media móvil se calcula solo con meses cerrados</div>
+      <div class="chart-box"><canvas id="chartCnpRoll"></canvas></div>
+    </div>
+
+    <div class="section-title cnp-np"><span>Distribución y reincidencia (YTD)</span><span class="line"></span></div>
+    <div class="cnp-cols2" style="margin-top:0;">
+      <div class="card">
+        <h3>Por país</h3>
+        <div class="card-sub">Mes analizado y mes anterior comparados en el mismo período del mes</div>
+        <table class="mini-table" id="tblCnpPais"><thead><tr><th>País</th><th>YTD</th><th>% YTD</th><th>Mes</th><th>Mes ant. (mismo período)</th><th>Var.</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="card">
+        <h3>Top 10 transportes</h3>
+        <div class="card-sub">Mayor número de cartas por «Cliente No Pagó» en el año<span class="cnp-printnote" id="cnp-trans-pn"></span></div>
+        <table class="mini-table" id="tblCnpTrans"><thead><tr><th>Transporte</th><th>Cartas</th><th>% YTD</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+    <div class="card cnp-wide">
+      <h3>Clientes con más cartas «Cliente No Pagó»</h3>
+      <div class="card-sub">Perú · cliente, factura y monto tomados del texto de la carta · una 2da o 3ra carta de la misma factura cuenta como carta adicional<span class="cnp-printnote" id="cnp-cli-pn"></span></div>
+      <div class="table-scroll" style="max-height:330px;overflow-y:auto;">
+        <table class="mini-table" id="tblCnpCli"><thead><tr><th>Cliente</th><th>Cartas</th><th>Facturas</th><th>Monto estimado</th><th>Última carta</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+    </div>
+    <div class="cnp-sheet">
+    <div class="cnp-print-head">
+      <img class="cnp-ph-logo" alt="PDC">
+      <div>
+        <div class="t">ANÁLISIS · CARTAS DE SALIDA POR «CLIENTE NO PAGÓ»</div>
+        <div class="m cnp-ph-meta"></div>
+      </div>
+      <div class="pg">Hoja 3 de 3</div>
+    </div>
+    <div class="card cnp-wide cnp-first">
+      <h3>Rutas reincidentes (2 o más cartas en el año)</h3>
+      <div class="card-sub">Posible causa raíz recurrente: misma ruta con repetidos impagos<span class="cnp-printnote" id="cnp-rutas-pn"></span></div>
+      <div class="table-scroll" style="max-height:300px;overflow-y:auto;">
+        <table class="mini-table" id="tblCnpRutas"><thead><tr><th>País</th><th>Ruta</th><th>Cartas</th><th>Pilotos distintos</th><th>Transportes distintos</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+
+    <div class="section-title"><span>Detalle del mes analizado</span><span class="line"></span></div>
+    <div class="card">
+      <div class="card-sub"><span id="cnp-mes-label">&nbsp;</span><span class="cnp-printnote" id="cnp-mes-pn"></span></div>
+      <div class="table-scroll" style="max-height:380px;overflow-y:auto;">
+        <table class="mini-table" id="tblCnpMes"><thead><tr><th>No.</th><th>País</th><th>Fecha entrega</th><th>Ruta</th><th>Piloto</th><th>Transporte</th><th>Detalle</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+    </div>
+  </div>
+  <!-- /page-cnp -->
+
   <div class="page" id="page-detalle">
   <!-- TABLE -->
   <div class="section-title"><span>Detalle de cartas</span><span class="line"></span></div>
   <div class="card">
     <div class="table-toolbar">
       <input type="text" id="tableSearch" placeholder="Buscar en resultados filtrados...">
-      <button class="btn btn-primary" id="btnExport">Exportar CSV (filtro actual)</button>
+      <button class="btn btn-primary role-gated" data-role="export" id="btnExport">Exportar CSV (filtro actual)</button>
     </div>
     <div class="table-scroll detail-scroll">
       <table class="data-table" id="dataTable">
@@ -697,6 +881,7 @@ const DATA = {"cols":["no","liqIdx","fechaEntrega","ruta","pilotoIdx","placas","
     renderRutasRepetidas(filtered);
     renderLiquidadores(filtered);
     renderClienteNoPago();
+    try{ renderCNPModule(); }catch(e){ console.error('[cnp-modulo]', e); }
     setTableData(filtered);
   }
 
@@ -1126,6 +1311,7 @@ const DATA = {"cols":["no","liqIdx","fechaEntrega","ruta","pilotoIdx","placas","
   });
 
   document.getElementById('btnExport').addEventListener('click', ()=>{
+    if(!(window._csCan && window._csCan('export'))) return; /* guarda de rol (defensa en profundidad) */
     const rows = window.__currentSortedRows || [];
     const headers = ['No.','Liquidador','Fecha Entrega','Fecha Caducidad','Ruta','Piloto','Transporte','Motivo','Estatus','Antiguedad Dias'];
     const csvRows = [headers.join(',')];
@@ -1150,6 +1336,429 @@ const DATA = {"cols":["no","liqIdx","fechaEntrega","ruta","pilotoIdx","placas","
     return String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   }
 
+  /* ══════════════════════════════════════════════════════════════
+     MÓDULO: ANÁLISIS «CLIENTE NO PAGÓ» v2 (18/12/2026) — pensado para presentar a la FDV
+     • Filtros PROPIOS (País · Período · Transporte); la barra global se oculta en esta pestaña.
+     • Mismo matching normalizado (_csNormalize) que renderClienteNoPago().
+     • «Hoy» = corte del dataset (meta.corte), no el reloj del navegador.
+     • Cliente / factura / monto: se extraen del texto de la carta SOLO para Perú
+       (redacción de plantilla). Monto = ESTIMADO, deduplicado por factura
+       (una 2da/3ra carta de la misma factura no suma dos veces).
+     ══════════════════════════════════════════════════════════════ */
+  var chartCnpYTD, chartCnpDia, chartCnpRoll;
+  const CNP_PAIS_COLOR = {GT:COLORS.blue, ESV:COLORS.green, PE:COLORS.amber};
+  const cnpState = {pais:'all', per:'cur', tr:'all'};
+  const _cnpSessionPais = (window._PDC_SESSION_PAIS && PAIS_LABELS[window._PDC_SESSION_PAIS] && window._PDC_SESSION_PAIS!=='regional') ? window._PDC_SESSION_PAIS : '';
+  const _cnpIdx = meta.motivos.map((m,i)=>({m:m,i:i})).filter(o=>_csNormalize(o.m)===_CNP_TARGET_NORM).map(o=>o.i);
+  const _cnpAll = rawRows.filter(r=>_cnpIdx.indexOf(rowGet(r,'motivoIdx'))>-1);
+
+  function _cnpParse(iso){
+    if(!iso || typeof iso!=='string') return null;
+    const p = iso.split('-');
+    if(p.length<3) return null;
+    const y=parseInt(p[0],10), m=parseInt(p[1],10), d=parseInt(p[2],10);
+    return (y && m && d) ? {y:y, m:m, d:d} : null;
+  }
+  function _cnpDim(y,m){ return new Date(y,m,0).getDate(); }
+  function _cnpKey(y,m){ return y*100+m; }
+  function _cnpVarTxt(v){ return v==null ? 'n/d' : (v>=0?'+':'')+(v*100).toFixed(1)+'%'; }
+  function _cnpSet(id,txt){ const el=document.getElementById(id); if(el) el.textContent=txt; }
+  function _cnpTone(id, tone){
+    const el=document.getElementById(id); if(!el) return;
+    el.classList.remove('risk','ok','warn'); if(tone) el.classList.add(tone);
+  }
+  function _cnpMk(prev, id, cfg){
+    if(prev) prev.destroy();
+    const el = document.getElementById(id);
+    return el ? new Chart(el, cfg) : null;
+  }
+  function _cnpSol(v){ return 'S/ '+Math.round(v).toLocaleString('es-GT'); }
+
+  /* ── Base filtrada por los filtros propios del módulo ── */
+  function _cnpBase(){
+    return _cnpAll.filter(r=>{
+      const p = rowGet(r,'pais');
+      if(_cnpSessionPais && p!==_cnpSessionPais) return false;
+      if(cnpState.pais!=='all' && p!==cnpState.pais) return false;
+      if(cnpState.tr!=='all' && String(rowGet(r,'transporteIdx'))!==cnpState.tr) return false;
+      return true;
+    });
+  }
+  /* Mes de referencia: 'cur' = mes del corte (parcial, hasta la fecha de corte); otro = mes completo */
+  function _cnpRef(){
+    const c = _cnpParse(meta.corte);
+    if(!c) return null;
+    if(cnpState.per==='cur') return c;
+    const k = parseInt(cnpState.per,10), y = Math.floor(k/100), m = k%100;
+    return {y:y, m:m, d:_cnpDim(y,m)};
+  }
+
+  /* ── Extracción desde el texto de la carta (solo Perú: redacción de plantilla) ── */
+  function _cnpNum(t){
+    t = String(t).replace(/[.,]+$/,'');
+    const dec = Math.max(t.lastIndexOf(','), t.lastIndexOf('.'));
+    const fl = t.length-dec-1;
+    if(dec>-1 && fl>=1 && fl<=2){
+      return parseFloat(t.slice(0,dec).replace(/[.,]/g,'')+'.'+t.slice(dec+1));
+    }
+    return parseFloat(t.replace(/[.,]/g,''));
+  }
+  function _cnpExtract(txt, pais){
+    if(pais!=='PE') return null;
+    const t = String(txt||'');
+    const o = {cliente:null, facturas:[], montos:[]};
+    const mc = t.match(/CLIENTE:\s*(.+?)\s*(?:,|\bDOCUMENTO\b|\bDE LA FACTURA\b|\bFACTURAS?\b|\bPOR EL MONTO\b|\bMONTO\b|$)/i);
+    if(mc){
+      const nm = _csNormalize(mc[1]).replace(/\./g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().toUpperCase();
+      if(nm.length>2) o.cliente = nm;
+    }
+    const mf = t.match(/FACTURAS?:?\s*([0-9][0-9\sYy,\/\-]*)/i);
+    if(mf) o.facturas = (mf[1].match(/\d{4,}/g)||[]).sort();
+    const re = /(?:S\/\.?|PEN)\s*([0-9][0-9.,]*)/gi;
+    let m;
+    while((m = re.exec(t))!==null){
+      const v = _cnpNum(m[1]);
+      if(isFinite(v) && v>0) o.montos.push(v);
+    }
+    return o;
+  }
+  /* Agrega monto estimado deduplicado por factura + ranking de clientes */
+  function _cnpMonto(rows){
+    const keys = {}, clientes = {};
+    let cartas = 0, conMonto = 0, conCliente = 0;
+    for(const r of rows){
+      const ex = _cnpExtract(rowGet(r,'motivoTxt'), rowGet(r,'pais'));
+      if(!ex) continue;
+      cartas++;
+      const monto = ex.montos.length ? ex.montos.reduce((a,b)=>a+b,0) : null;
+      if(monto!=null) conMonto++;
+      if(ex.cliente) conCliente++;
+      const k = ex.facturas.length ? 'F:'+ex.facturas.join('+')
+              : ((ex.cliente && monto!=null) ? 'C:'+ex.cliente+'|'+monto : 'N:'+rowGet(r,'no'));
+      const f = rowGet(r,'fechaEntrega') || '';
+      if(!keys[k]) keys[k] = {monto:null, cartas:0, esFactura:k.charAt(0)==='F'};
+      const o = keys[k];
+      o.cartas++;
+      if(monto!=null && (o.monto==null || monto>o.monto)) o.monto = monto;
+      if(ex.cliente){
+        const c = clientes[ex.cliente] || (clientes[ex.cliente] = {nombre:ex.cliente, cartas:0, keys:{}, last:''});
+        c.cartas++; c.keys[k] = 1;
+        if(f>c.last) c.last = f;
+      }
+    }
+    let total = 0, nMonto = 0, repetidas = 0;
+    Object.keys(keys).forEach(k=>{
+      const o = keys[k];
+      if(o.monto!=null){ total += o.monto; nMonto++; }
+      if(o.esFactura && o.cartas>=2) repetidas++;
+    });
+    const lista = Object.keys(clientes).map(n=>{
+      const c = clientes[n]; let mo = 0, has = false, nf = 0;
+      Object.keys(c.keys).forEach(k=>{ if(k.charAt(0)==='F') nf++; if(keys[k].monto!=null){ mo += keys[k].monto; has = true; } });
+      return {nombre:c.nombre, cartas:c.cartas, facturas:nf, monto:has?mo:null, last:c.last};
+    }).sort((a,b)=> b.cartas-a.cartas || (b.monto||0)-(a.monto||0));
+    return {total:total, nMonto:nMonto, cartas:cartas, conMonto:conMonto, conCliente:conCliente,
+            cobertura:(cartas? conMonto/cartas : null), repetidas:repetidas, clientes:lista};
+  }
+
+  /* ── Filtros propios ── */
+  function _cnpInitFilters(){
+    const sp = document.getElementById('cnp-f-pais'), pp = document.getElementById('cnp-f-per'), tp = document.getElementById('cnp-f-tr');
+    if(!sp || !pp || !tp) return;
+    const paises = Array.from(new Set(_cnpAll.map(r=>rowGet(r,'pais')).filter(Boolean))).sort();
+    const opts = _cnpSessionPais ? [_cnpSessionPais] : paises;
+    sp.innerHTML = (_cnpSessionPais ? '' : '<option value="all">Todos</option>') +
+      opts.map(p=>'<option value="'+escapeHtml(p)+'">'+escapeHtml(PAIS_LABELS[p]||p)+'</option>').join('');
+    const ref0 = _cnpParse(meta.corte);
+    const curKey = ref0 ? _cnpKey(ref0.y,ref0.m) : 0;
+    const ym = Array.from(new Set(_cnpAll.map(r=>{ const f=_cnpParse(rowGet(r,'fechaEntrega')); return f? _cnpKey(f.y,f.m) : null; }).filter(Boolean)))
+      .filter(k=>k<curKey).sort().reverse().slice(0,24);
+    pp.innerHTML = '<option value="cur">Mes en curso'+(ref0? ' (al '+String(ref0.d).padStart(2,'0')+'/'+String(ref0.m).padStart(2,'0')+')':'')+'</option>' +
+      ym.map(k=>'<option value="'+k+'">'+MESES[k%100]+' '+Math.floor(k/100)+'</option>').join('');
+    const trIdx = Array.from(new Set(_cnpAll.map(r=>rowGet(r,'transporteIdx')).filter(i=>i!=null && i>=0)));
+    trIdx.sort((a,b)=>String(meta.transportes[a]||'').localeCompare(String(meta.transportes[b]||''),'es'));
+    tp.innerHTML = '<option value="all">Todos</option>' + trIdx.map(i=>'<option value="'+i+'">'+escapeHtml(meta.transportes[i]||'—')+'</option>').join('');
+    const def = function(){
+      cnpState.pais = _cnpSessionPais || (paises.indexOf('PE')>-1 ? 'PE' : 'all');
+      cnpState.per = 'cur'; cnpState.tr = 'all';
+      sp.value = cnpState.pais; pp.value = 'cur'; tp.value = 'all';
+    };
+    def();
+    if(_cnpSessionPais) sp.disabled = true;
+    sp.addEventListener('change', ()=>{ cnpState.pais = sp.value; renderCNPModule(); });
+    pp.addEventListener('change', ()=>{ cnpState.per = pp.value; renderCNPModule(); });
+    tp.addEventListener('change', ()=>{ cnpState.tr = tp.value; renderCNPModule(); });
+    document.getElementById('cnp-f-reset').addEventListener('click', ()=>{ def(); renderCNPModule(); });
+  }
+  function _cnpFiltroTxt(){
+    const p = cnpState.pais==='all' ? 'Todos los países' : (PAIS_LABELS[cnpState.pais]||cnpState.pais);
+    const t = cnpState.tr==='all' ? 'Todos los transportes' : (meta.transportes[parseInt(cnpState.tr,10)]||'—');
+    return {pais:p.replace(/^[^\wÁ-ú]+/,''), trans:t};
+  }
+
+  function renderCNPModule(){
+    if(!document.getElementById('page-cnp')) return;
+    const ref = _cnpRef();
+    const hall = document.getElementById('cnp-hallazgos');
+    if(!ref){ hall.innerHTML = '<li class="warn">No se pudo interpretar la fecha de corte del dataset.</li>'; return; }
+
+    const base = _cnpBase();
+    const prevM = ref.m===1 ? {y:ref.y-1,m:12} : {y:ref.y,m:ref.m-1};
+    const dimCur = _cnpDim(ref.y,ref.m);
+    const esParcial = ref.d<dimCur;
+
+    const byYM = {}, byYMP = {}, dayCur = {}, dayPrev = {};
+    const curRows = [], ytdRows = [], paisAgg = {}, rutaMap = {}, trMap = {};
+    let sinFecha = 0;
+
+    for(const r of base){
+      const f = _cnpParse(rowGet(r,'fechaEntrega'));
+      if(!f){ sinFecha++; continue; }
+      const k = _cnpKey(f.y,f.m);
+      const p = rowGet(r,'pais') || '—';
+      byYM[k] = (byYM[k]||0)+1;
+      if(!byYMP[k]) byYMP[k] = {};
+      byYMP[k][p] = (byYMP[k][p]||0)+1;
+      if(!paisAgg[p]) paisAgg[p] = {ytd:0,cur:0,prevSame:0};
+      if(f.y===ref.y && f.m===ref.m){ dayCur[f.d]=(dayCur[f.d]||0)+1; curRows.push(r); paisAgg[p].cur++; }
+      if(f.y===prevM.y && f.m===prevM.m){ dayPrev[f.d]=(dayPrev[f.d]||0)+1; if(f.d<=ref.d) paisAgg[p].prevSame++; }
+      if(f.y===ref.y && f.m<=ref.m){
+        ytdRows.push(r); paisAgg[p].ytd++;
+        const ruta = String(rowGet(r,'ruta')||'—');
+        const rk = p+'|'+ruta;
+        if(!rutaMap[rk]) rutaMap[rk] = {pais:p, ruta:ruta, n:0, pilotos:{}, trans:{}};
+        const o = rutaMap[rk];
+        o.n++; o.pilotos[rowGet(r,'pilotoIdx')]=1; o.trans[rowGet(r,'transporteIdx')]=1;
+        const ti = rowGet(r,'transporteIdx');
+        trMap[ti] = (trMap[ti]||0)+1;
+      }
+    }
+
+    /* ── Métricas ── */
+    const ytd = ytdRows.length;
+    const cur = byYM[_cnpKey(ref.y,ref.m)]||0;
+    const prevFull = byYM[_cnpKey(prevM.y,prevM.m)]||0;
+    let prevSame = 0; for(let d=1; d<=ref.d; d++) prevSame += dayPrev[d]||0;
+    const varLfl = prevSame>0 ? (cur-prevSame)/prevSame : null;
+    const proj = (esParcial && ref.d>0) ? Math.round(cur/ref.d*dimCur) : cur;
+    const varProj = prevFull>0 ? (proj-prevFull)/prevFull : null;
+    let closedSum = 0; for(let mm=1; mm<ref.m; mm++) closedSum += byYM[_cnpKey(ref.y,mm)]||0;
+    const avgClosed = ref.m>1 ? closedSum/(ref.m-1) : null;
+    const reinc = Object.keys(rutaMap).map(k=>rutaMap[k]).filter(o=>o.n>=2).sort((a,b)=>b.n-a.n);
+    const reincCartas = reinc.reduce((a,o)=>a+o.n,0);
+    const dd = String(ref.d).padStart(2,'0')+'/'+String(ref.m).padStart(2,'0');
+    const mesTxt = MESES[ref.m]+' '+ref.y;
+    const mY = _cnpMonto(ytdRows), mM = _cnpMonto(curRows);
+    const cliRe = mY.clientes.filter(c=>c.cartas>=2);
+    const cliCartasRe = cliRe.reduce((a,c)=>a+c.cartas,0);
+
+    /* Subtítulo (única línea de contexto) */
+    const ft = _cnpFiltroTxt();
+    _cnpSet('cnp-sub', ft.pais+' · '+mesTxt+(esParcial?' (al '+dd+')':'')+' · '+ft.trans+' · Corte al '+fmtDateEs(meta.corte));
+
+    /* ── KPIs ── */
+    _cnpSet('cnp-k1', fmtInt(cur));
+    _cnpSet('cnp-k1s', esParcial ? 'Al '+dd+' · proyección lineal de cierre: '+fmtInt(proj) : mesTxt+' completo');
+    _cnpSet('cnp-k2', fmtInt(prevFull));
+    _cnpSet('cnp-k2s', MESES[prevM.m]+' '+prevM.y+' · mismo período (1–'+ref.d+'): '+fmtInt(prevSame));
+    _cnpSet('cnp-k3', _cnpVarTxt(varLfl));
+    _cnpTone('cnp-k3', varLfl==null ? 'warn' : (varLfl>0 ? 'risk' : 'ok'));
+    _cnpSet('cnp-k3s', fmtInt(cur)+' vs '+fmtInt(prevSame)+' (1–'+ref.d+' de cada mes)');
+    _cnpSet('cnp-k4', fmtInt(ytd));
+    _cnpSet('cnp-k4s', 'Ene–'+MESES[ref.m]+' '+ref.y+(avgClosed!=null ? ' · promedio meses cerrados: '+avgClosed.toFixed(1) : ''));
+    if(mY.cartas>0){
+      _cnpSet('cnp-k5', _cnpSol(mY.total));
+      _cnpSet('cnp-k5s', 'Estimado · '+fmtInt(mY.nMonto)+' facturas únicas · cobertura '+fmtPct(mY.cobertura)+' de las cartas de Perú'+(mM.cartas>0 ? ' · mes: '+_cnpSol(mM.total) : ''));
+      _cnpSet('cnp-k6', fmtInt(cliRe.length));
+      _cnpSet('cnp-k6s', fmtInt(cliCartasRe)+' cartas · '+(mY.conCliente? fmtPct(cliCartasRe/mY.conCliente):'—')+' de las cartas con cliente identificado');
+    } else {
+      _cnpSet('cnp-k5', '—'); _cnpSet('cnp-k5s', 'Disponible solo para Perú (texto de carta estructurado)');
+      _cnpSet('cnp-k6', '—'); _cnpSet('cnp-k6s', 'Disponible solo para Perú');
+    }
+
+    /* ── Gráfica 1: año en curso por mes (apiladas por país) + YTD acumulado ── */
+    const paisKeys = Object.keys(paisAgg).filter(p=>paisAgg[p].ytd>0).sort();
+    const monthIdx = []; for(let mm=1; mm<=12; mm++) monthIdx.push(mm);
+    const dsBars = paisKeys.map(p=>({
+      type:'bar', label:(PAIS_LABELS[p]||p), stack:'cnp',
+      data: monthIdx.map(mm=> mm<=ref.m ? ((byYMP[_cnpKey(ref.y,mm)]||{})[p]||0) : null),
+      backgroundColor: CNP_PAIS_COLOR[p]||COLORS.slate, borderRadius:4, maxBarThickness:34, yAxisID:'y'
+    }));
+    let acc = 0;
+    const cumul = monthIdx.map(mm=>{ if(mm>ref.m) return null; acc += byYM[_cnpKey(ref.y,mm)]||0; return acc; });
+    chartCnpYTD = _cnpMk(chartCnpYTD, 'chartCnpYTD', {
+      data:{ labels: MESES.slice(1), datasets: dsBars.concat([{
+        type:'line', label:'Acumulado YTD', data:cumul, yAxisID:'y2',
+        borderColor:COLORS.navy, backgroundColor:COLORS.navy, tension:.25, pointRadius:3, borderWidth:2
+      }]) },
+      options:{
+        responsive:true, maintainAspectRatio:false, animation:false,
+        plugins:{legend:{position:'bottom', labels:{boxWidth:12, font:{size:11}}}},
+        scales:{
+          x:{stacked:true, grid:{display:false}},
+          y:{stacked:true, beginAtZero:true, ticks:{precision:0}, grid:{color:'#f0f2f5'}},
+          y2:{position:'right', beginAtZero:true, ticks:{precision:0}, grid:{drawOnChartArea:false}}
+        }
+      }
+    });
+
+    /* ── Gráfica 2: acumulado diario mes analizado vs mes anterior ── */
+    const dimPrev = _cnpDim(prevM.y,prevM.m);
+    const maxD = Math.max(dimCur, dimPrev);
+    const dayLabels = []; for(let d=1; d<=maxD; d++) dayLabels.push(d);
+    let aC = 0, aP = 0;
+    const cumCur = dayLabels.map(d=>{ if(d>ref.d) return null; aC += dayCur[d]||0; return aC; });
+    const cumPrev = dayLabels.map(d=>{ if(d>dimPrev) return null; aP += dayPrev[d]||0; return aP; });
+    chartCnpDia = _cnpMk(chartCnpDia, 'chartCnpDia', {
+      type:'line',
+      data:{ labels:dayLabels, datasets:[
+        {label:mesTxt+(esParcial?' (a la fecha)':''), data:cumCur, borderColor:COLORS.red, backgroundColor:COLORS.red, tension:.2, pointRadius:2, borderWidth:2.5},
+        {label:MESES[prevM.m]+' '+prevM.y, data:cumPrev, borderColor:COLORS.slate, backgroundColor:COLORS.slate, borderDash:[5,4], tension:.2, pointRadius:0, borderWidth:2}
+      ]},
+      options:{
+        responsive:true, maintainAspectRatio:false, animation:false,
+        plugins:{legend:{position:'bottom', labels:{boxWidth:12, font:{size:11}}}},
+        scales:{ x:{title:{display:true, text:'Día del mes'}, grid:{display:false}}, y:{beginAtZero:true, ticks:{precision:0}, grid:{color:'#f0f2f5'}} }
+      }
+    });
+
+    /* ── Gráfica 3: últimos 12 meses + media móvil 3m (solo meses cerrados) ── */
+    const roll = []; { let y=ref.y, m=ref.m; for(let i=0;i<12;i++){ roll.unshift({y:y,m:m}); m--; if(m===0){ m=12; y--; } } }
+    const rollVals = roll.map(o=>byYM[_cnpKey(o.y,o.m)]||0);
+    const lastPartial = esParcial;
+    const rollLbl = roll.map((o,i)=>MESES[o.m]+' '+String(o.y).slice(2)+((i===11 && lastPartial)?'*':''));
+    const ma3 = rollVals.map((v,i)=> (i>=2 && !(i===11 && lastPartial)) ? Math.round((rollVals[i]+rollVals[i-1]+rollVals[i-2])/3*10)/10 : null);
+    chartCnpRoll = _cnpMk(chartCnpRoll, 'chartCnpRoll', {
+      data:{ labels:rollLbl, datasets:[
+        {type:'bar', label:'Cartas por mes', data:rollVals, backgroundColor:rollVals.map((v,i)=> (i===11 && lastPartial) ? COLORS.amber : COLORS.red), borderRadius:5, maxBarThickness:36},
+        {type:'line', label:'Media móvil 3 meses', data:ma3, borderColor:COLORS.navy, backgroundColor:COLORS.navy, tension:.25, pointRadius:3, borderWidth:2, spanGaps:false}
+      ]},
+      options:{
+        responsive:true, maintainAspectRatio:false, animation:false,
+        plugins:{legend:{position:'bottom', labels:{boxWidth:12, font:{size:11}}}},
+        scales:{ x:{grid:{display:false}, ticks:{font:{size:10}}}, y:{beginAtZero:true, ticks:{precision:0}, grid:{color:'#f0f2f5'}} }
+      }
+    });
+
+    /* ── Tabla por país ── */
+    const paisRows = Object.keys(paisAgg).sort((a,b)=>paisAgg[b].ytd-paisAgg[a].ytd).map(p=>{
+      const a = paisAgg[p];
+      const v = a.prevSame>0 ? (a.cur-a.prevSame)/a.prevSame : null;
+      const tone = v==null ? '' : (v>0 ? 'pill-red' : 'pill-green');
+      return '<tr><td>'+escapeHtml(PAIS_LABELS[p]||p)+'</td><td>'+fmtInt(a.ytd)+'</td><td>'+(ytd? fmtPct(a.ytd/ytd):'—')+'</td><td>'+fmtInt(a.cur)+'</td><td>'+fmtInt(a.prevSame)+'</td><td><span class="pill '+tone+'">'+_cnpVarTxt(v)+'</span></td></tr>';
+    }).join('');
+    document.querySelector('#tblCnpPais tbody').innerHTML = paisRows || '<tr><td colspan="6" style="color:#9aa3b2;text-align:center;">Sin cartas en el filtro actual</td></tr>';
+
+    /* ── Top 10 transportes ── */
+    const trTop = Object.keys(trMap).map(k=>({i:parseInt(k,10), n:trMap[k]})).sort((a,b)=>b.n-a.n).slice(0,10);
+    document.querySelector('#tblCnpTrans tbody').innerHTML = trTop.map(o=>
+      '<tr><td>'+escapeHtml(meta.transportes[o.i]||'—')+'</td><td>'+fmtInt(o.n)+'</td><td>'+(ytd? fmtPct(o.n/ytd):'—')+'</td></tr>'
+    ).join('') || '<tr><td colspan="3" style="color:#9aa3b2;text-align:center;">Sin datos</td></tr>';
+
+    /* ── Clientes con más cartas ── */
+    const cliTop = mY.clientes.slice(0,10);
+    document.querySelector('#tblCnpCli tbody').innerHTML = cliTop.map(c=>
+      '<tr><td>'+escapeHtml(c.nombre)+'</td><td><b>'+fmtInt(c.cartas)+'</b></td><td>'+fmtInt(c.facturas)+'</td><td>'+(c.monto!=null? _cnpSol(c.monto):'—')+'</td><td>'+fmtDateEs(c.last)+'</td></tr>'
+    ).join('') || '<tr><td colspan="5" style="color:#9aa3b2;text-align:center;">Sin clientes identificados (disponible solo para Perú)</td></tr>';
+    _cnpSet('cnp-trans-pn', trTop.length>4 ? ' · En el PDF: 4 principales de '+fmtInt(trTop.length) : '');
+    _cnpSet('cnp-cli-pn', mY.clientes.length>6 ? ' · En el PDF: 6 principales de '+fmtInt(mY.clientes.length) : '');
+
+    /* ── Rutas reincidentes ── */
+    document.querySelector('#tblCnpRutas tbody').innerHTML = reinc.slice(0,25).map(o=>
+      '<tr><td>'+escapeHtml(o.pais)+'</td><td>'+escapeHtml(o.ruta)+'</td><td><b>'+fmtInt(o.n)+'</b></td><td>'+Object.keys(o.pilotos).length+'</td><td>'+Object.keys(o.trans).length+'</td></tr>'
+    ).join('') || '<tr><td colspan="5" style="color:#9aa3b2;text-align:center;">Sin rutas reincidentes en el año</td></tr>';
+    _cnpSet('cnp-rutas-pn', reinc.length>6 ? ' · En el PDF: 6 principales de '+fmtInt(reinc.length) : '');
+
+    /* ── Detalle del mes analizado ── */
+    const curSorted = curRows.slice().sort((a,b)=>String(rowGet(b,'fechaEntrega')||'').localeCompare(String(rowGet(a,'fechaEntrega')||'')));
+    _cnpSet('cnp-mes-label', mesTxt+' · '+fmtInt(cur)+' cartas'+(esParcial? ' hasta el '+fmtDateEs(meta.corte):''));
+    _cnpSet('cnp-mes-pn', cur>7 ? ' · En el PDF: 7 más recientes de '+fmtInt(cur)+' (detalle completo en el dashboard)' : '');
+    document.querySelector('#tblCnpMes tbody').innerHTML = curSorted.map(r=>{
+      const abr = meta.motivos[rowGet(r,'motivoIdx')] || '';
+      const libre = rowGet(r,'motivoTxt') || '';
+      const det = (libre && _csNormalize(libre)!==_csNormalize(abr)) ? libre : '----';
+      return '<tr><td>'+escapeHtml(String(rowGet(r,'no')))+'</td><td>'+escapeHtml(rowGet(r,'pais')||'—')+'</td><td>'+fmtDateEs(rowGet(r,'fechaEntrega'))+'</td><td>'+escapeHtml(String(rowGet(r,'ruta')||'—'))+'</td><td>'+escapeHtml(meta.pilotos[rowGet(r,'pilotoIdx')]||'—')+'</td><td>'+escapeHtml(meta.transportes[rowGet(r,'transporteIdx')]||'—')+'</td><td class="cnp-detalle">'+escapeHtml(det)+'</td></tr>';
+    }).join('') || '<tr><td colspan="7" style="color:#9aa3b2;text-align:center;">Sin cartas «Cliente No Pagó» en el mes analizado</td></tr>';
+
+    /* ── Hallazgos automáticos (reglas explícitas y auditables) ── */
+    const H = [];
+    if(!ytd){
+      H.push(['warn','No hay cartas «Cliente No Pagó» en '+ref.y+' para el filtro actual.']);
+    } else {
+      if(varLfl!=null){
+        const t = varLfl>=0.25 ? 'risk' : (varLfl<=-0.25 ? 'ok' : 'warn');
+        H.push([t,'<b>'+MESES[ref.m]+'</b>: <b>'+fmtInt(cur)+'</b> cartas'+(esParcial?' al '+dd:'')+' vs <b>'+fmtInt(prevSame)+'</b> en el mismo período de '+MESES[prevM.m]+' ('+_cnpVarTxt(varLfl)+').']);
+      } else if(cur>0){
+        H.push(['warn',MESES[ref.m]+': '+fmtInt(cur)+' cartas; el mes anterior no registra cartas en el mismo período, la variación no es calculable.']);
+      }
+      if(esParcial && prevFull>0){
+        H.push([varProj>0.25?'risk':'info','Proyección lineal de cierre de '+MESES[ref.m]+': <b>'+fmtInt(proj)+'</b> cartas vs <b>'+fmtInt(prevFull)+'</b> de '+MESES[prevM.m]+' completo ('+_cnpVarTxt(varProj)+'). Extrapolación simple del ritmo diario.']);
+      }
+      const li = esParcial ? 10 : 11;  /* índice del último mes cerrado en rollVals */
+      const last3 = rollVals[li]+rollVals[li-1]+rollVals[li-2], prev3 = rollVals[li-3]+rollVals[li-4]+rollVals[li-5];
+      if(prev3>0){
+        const g = (last3-prev3)/prev3;
+        H.push([g>=0.25?'risk':(g<=-0.25?'ok':'info'),'Tendencia trimestral: últimos 3 meses cerrados = <b>'+fmtInt(last3)+'</b> cartas vs <b>'+fmtInt(prev3)+'</b> de los 3 anteriores ('+_cnpVarTxt(g)+').']);
+      }
+      if(mY.cartas>0 && mY.total>0){
+        H.push(['risk','Monto expuesto estimado en '+ref.y+': <b>'+_cnpSol(mY.total)+'</b> en '+fmtInt(mY.nMonto)+' facturas únicas (Perú). Cobertura: '+fmtPct(mY.cobertura)+' de las cartas traen monto en el texto; el resto no está incluido, por lo que el impacto real es mayor.']);
+        if(mY.repetidas>0) H.push(['warn','<b>'+fmtInt(mY.repetidas)+'</b> facturas ya requirieron 2.ª o 3.ª carta: el cobro no se resolvió tras la primera.']);
+        const porMonto = mY.clientes.filter(c=>c.monto!=null).sort((a,b)=>b.monto-a.monto);
+        if(porMonto.length>=5){
+          const top5 = porMonto.slice(0,5).reduce((a,c)=>a+c.monto,0);
+          H.push(['warn','Los 5 clientes con mayor monto estimado concentran el '+fmtPct(top5/mY.total)+' de la exposición.']);
+        }
+        const aut = ytdRows.filter(r=>/AUTORIZAD[AO] POR COMERCIAL/i.test(rowGet(r,'motivoTxt')||'')).length;
+        if(aut>0) H.push(['warn','<b>'+fmtInt(aut)+'</b> cartas ('+fmtPct(aut/ytd)+' del YTD) corresponden a entregas autorizadas por Comercial con compromiso de pago.']);
+      }
+      if(paisKeys.length>1){
+        const top = paisKeys.slice().sort((a,b)=>paisAgg[b].ytd-paisAgg[a].ytd)[0];
+        const sh = paisAgg[top].ytd/ytd;
+        if(sh>=0.6) H.push(['warn','Concentración por país: <b>'+escapeHtml(PAIS_LABELS[top]||top)+'</b> aporta el '+fmtPct(sh)+' de las cartas del año.']);
+      }
+      if(reinc.length){
+        H.push([reincCartas/ytd>=0.3?'warn':'info','<b>'+fmtInt(reinc.length)+'</b> rutas acumulan 2 o más cartas en el año y concentran '+fmtInt(reincCartas)+' cartas ('+fmtPct(reincCartas/ytd)+' del YTD).']);
+      }
+      if(trTop.length>=3){
+        const t3 = trTop.slice(0,3).reduce((a,o)=>a+o.n,0);
+        if(t3/ytd>=0.4) H.push(['warn','Los 3 transportes con más cartas concentran el '+fmtPct(t3/ytd)+' del YTD.']);
+      }
+    }
+    if(sinFecha>0) H.push(['warn',fmtInt(sinFecha)+' cartas sin fecha de entrega válida fueron excluidas del análisis temporal.']);
+    hall.innerHTML = H.map(h=>'<li class="'+(h[0]==='info'?'':h[0])+'">'+h[1]+'</li>').join('');
+  }
+
+  /* ── Exportar PDF (impresión nativa A4 horizontal) — solo admin / supervisor ── */
+  function exportCNPPdf(){
+    if(!(window._csCan && window._csCan('export'))) return;
+    const pg = document.getElementById('page-cnp');
+    if(!pg) return;
+    var ses = null; try{ ses = JSON.parse(sessionStorage.getItem('pdc_session')); }catch(e){}
+    const logo = document.querySelector('.hdr-logo img');
+    if(logo) pg.querySelectorAll('.cnp-ph-logo').forEach(function(im){ im.src = logo.src; });
+    const ft = _cnpFiltroTxt();
+    const ref = _cnpRef();
+    const perTxt = ref ? MESES[ref.m]+' '+ref.y+(cnpState.per==='cur' ? ' (al '+String(ref.d).padStart(2,'0')+'/'+String(ref.m).padStart(2,'0')+')' : '') : '—';
+    const quien = ses && ses.nombre ? ses.nombre : '—';
+    const metaTxt =
+      'País: '+ft.pais+' · Período: '+perTxt+' · '+ft.trans+' · Corte al '+fmtDateEs(meta.corte)+' · Generado el '+new Date().toLocaleString('es-GT')+' por '+quien;
+    pg.querySelectorAll('.cnp-ph-meta').forEach(function(el){ el.textContent = metaTxt; });
+    const oldTitle = document.title;
+    document.title = 'Cartas_Salida_Cliente_No_Pago_'+String(meta.corte||'').replace(/-/g,'');
+    pg.classList.add('cnp-printing');
+    [chartCnpYTD, chartCnpDia, chartCnpRoll].forEach(c=>{ if(c) c.resize(); });
+    const done = function(){
+      pg.classList.remove('cnp-printing');
+      document.title = oldTitle;
+      [chartCnpYTD, chartCnpDia, chartCnpRoll].forEach(c=>{ if(c) c.resize(); });
+      window.removeEventListener('afterprint', done);
+    };
+    window.addEventListener('afterprint', done);
+    setTimeout(function(){ window.print(); }, 400);
+  }
+  document.getElementById('btnCnpPdf').addEventListener('click', exportCNPPdf);
+  _cnpInitFilters();
+
   refresh();
   window._csRefresh = refresh;
 })();
@@ -1173,10 +1782,13 @@ var _CS_PENDING = null;
 
 /* ══ NAV TABS ══ */
 function goPage(id, btn){
+  /* Config es exclusivo del administrador (REGLA 11): guarda ademas de ocultar la pestana */
+  if(id==='config' && !(window._csCan && window._csCan('admin'))) return;
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
   document.querySelectorAll('.ntab').forEach(function(t){ t.classList.remove('on'); });
   var pg = document.getElementById('page-'+id);
   if(pg) pg.classList.add('on');
+  document.body.classList.toggle('on-cnp', id==='cnp');
   if(btn) btn.classList.add('on');
   /* Re-renderizar (incluye gráficas Chart.js) ahora que el contenedor es visible —
      evita que un canvas oculto (display:none) reciba dimensiones 0x0 al crearse */
@@ -1228,6 +1840,7 @@ function _csFindCol(headers, candidates){
 }
 
 function handleCSFile(event){
+  if(!(window._csCan && window._csCan('admin'))) return;
   var files = Array.prototype.slice.call(event.target.files || []);
   if(!files.length) return;
   var statusEl = document.getElementById('cs-status');
@@ -1396,6 +2009,7 @@ function _csUtf8ToBase64(str){
 }
 
 async function publishCartasSalida(){
+  if(!(window._csCan && window._csCan('admin'))) return;
   if(!_CS_PENDING){ alert('No hay datos pendientes de publicar.'); return; }
   var btn = document.getElementById('cs-publish-btn');
   var statusEl = document.getElementById('cs-status');
@@ -1496,6 +2110,22 @@ async function publishCartasSalida(){
     btn.disabled=false; btn.textContent='🚀 Publicar en GitHub';
   }
 }
+</script>
+<script>
+/* ══ CONTROL DE ACCESO POR ROL (REGLA 11) ══
+   admin      -> todo (Config, publicar datos, exportar)
+   supervisor -> ver + exportar (CSV / PDF); sin Config
+   consulta   -> solo ver
+   Los elementos .role-gated estan ocultos por CSS y se habilitan aqui segun window._PDC_ROL.
+   Nota: sitio estatico -> control de interfaz, igual que el resto del portal. */
+(function(){
+  var rol = String(window._PDC_ROL || '').toLowerCase();
+  var NIVELES = { admin:['admin'], 'export':['admin','supervisor'] };
+  window._csCan = function(level){ var ok = NIVELES[level]; return !!ok && ok.indexOf(rol) > -1; };
+  var els = document.querySelectorAll('.role-gated');
+  for(var i=0;i<els.length;i++){ if(window._csCan(els[i].getAttribute('data-role'))) els[i].classList.add('role-ok'); }
+  if(!window._csCan('export')) document.body.classList.add('r-noexport');
+})();
 </script>
 <script src="js/pdc_guard.js?v=20261030"></script>
 </body>

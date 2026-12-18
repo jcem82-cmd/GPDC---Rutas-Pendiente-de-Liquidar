@@ -833,3 +833,20 @@ Feriados de ESV/PE: solo 25/12, 01/01 y 08/12 (PE). Ventana operativa ESV 10:00�
 
 ## 25.6 Alta de un dashboard nuevo — regla vigente
 (1) `PDC_DASHBOARDS` en `analytics.html`; (2) ID en `DASHBOARDS` de `admin-users` (`core.ts` + `index.bundle.ts`) y re-despliegue; (3) asignación por usuario; (4) reinicio de sesión del usuario; (5) si usa tablas nuevas: ejecutar su SQL con RLS antes de publicar.
+
+---
+
+# 26. Cartas de Salida — módulo «Cliente No Pagó» (18/12/2026)
+
+## 26.1 Alcance y ubicación
+Pestaña `💳 Cliente No Pagó` (`#page-cnp`) en `cartas_salida.html`. Motivo identificado con `_csNormalize()` (sin tildes ni mayúsculas; dos índices de motivo que difieren solo en mayúsculas). Mes de referencia = `meta.corte`, no el reloj del navegador. Comparativo del mes contra el **mismo período** del mes anterior; proyección lineal del cierre.
+
+## 26.2 Datos y límites
+El dataset (`DATA`) no trae columnas de cliente ni monto (el parser lee solo A–J del Excel). Para **Perú** los textos son plantillados y se extrae cliente, factura y monto; el monto se **deduplica por factura** (clave de factura; si no hay, cliente+monto) conservando el máximo. Es un **piso estimado**. GT/ESV: texto no estructurado, sin monto. Para volverlo exacto: agregar columnas Cliente/Factura/Monto/Vendedor al Excel y extender el parser.
+
+## 26.3 Roles
+Exportar (PDF/CSV) → `admin` y `supervisor`; Configuración y carga/publicación → solo `admin` (pestaña oculta y funciones protegidas). Rol leído de `window._PDC_ROL` (falla cerrado). Usuario con país asignado: filtro País fijo.
+
+## 26.4 Impresión
+`window.print()` con `@media print` (A4 horizontal), bloque escalado (`zoom`), 3 hojas `.cnp-sheet` cada una con encabezado propio. Topes de filas en PDF: 4 transportes, 6 clientes, 6 rutas, 7 cartas del mes. Si se agregan bloques, medir alto por hoja (útil ≈ 718 px) para no generar una 4.ª hoja.
+
